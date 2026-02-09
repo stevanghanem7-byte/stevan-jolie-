@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine ❤️</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  h1 {
+    font-weight: bold;
+    font-size: 26px;
+    line-height: 1.4;
+    white-space: pre-line;
+    z-index: 2;
+  }
+
+  .buttons {
+    position: relative;
+    width: 320px;
+    height: 160px;
+    margin-top: 30px;
+    z-index: 2;
+  }
+
+  button {
+    padding: 14px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  #yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+  }
+
+  #noBtn {
+    background-color: #ccc;
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+
+  /* القلوب */
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-120vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<h1 id="question">
+Jolie, my beautiful girlfriend and the love of my life…
+Will you be my valentine?
+</h1>
+
+<div class="buttons">
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<audio id="alarmSound">
+  <source src="https://www.soundjay.com/misc/sounds/alarm-buzzer-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const question = document.getElementById("question");
+  const alarm = document.getElementById("alarmSound");
+
+  let noClicks = 0;
+
+  // الزر ثابت، بس يهرب عند الضغط
+  noBtn.addEventListener("click", () => {
+    noClicks++;
+
+    const maxX = 240;
+    const maxY = 120;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+
+    if (noClicks >= 5) {
+      alarm.play();
+      question.innerText = "حاج تكبسي نو احسنلك 😠";
+    }
+  });
+
+  yesBtn.addEventListener("click", () => {
+    question.innerText =
+      "I knew you wouldn’t say no forever 😉🫂❤️\n" +
+      "I love you my little beautiful stupid princess 💋\n" +
+      "Happy Valentine ❤️";
+
+    noBtn.style.display = "none";
+    yesBtn.style.display = "none";
+
+    // قلوب كثيفة ومستمرة
+    setInterval(() => {
+      for (let i = 0; i < 12; i++) {
+        createHeart();
+      }
+    }, 300);
+  });
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = 20 + Math.random() * 30 + "px";
+    heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 7000);
+  }
+</script>
+
+</body>
+</html>
